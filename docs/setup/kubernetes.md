@@ -165,11 +165,14 @@ Two settings in it matter beyond the obvious:
   at the default. To check, run this from a machine with OpenSSL 3.5 or later:
 
   ```bash
-  openssl s_client -connect mailer.example.com:443 -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
+  openssl s_client -connect mailer.example.com:443 </dev/null 2>&1 | grep -E 'group|Temp Key|^Protocol|error'
   ```
 
-  `X25519MLKEM768` means it is offered; `<NULL>` and a handshake failure mean
-  the controller only speaks classical key exchange.
+  `Negotiated TLS1.3 group: X25519MLKEM768` means it is offered. A
+  `Peer Temp Key` line such as `X25519` instead means the connection works but
+  the key exchange is classical. Any other output is an error, such as the
+  connection being refused, and says nothing about key exchange. Fix that
+  first and run the check again.
 
 ## Administration
 
