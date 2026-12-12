@@ -159,7 +159,20 @@ Two settings in it matter beyond the obvious:
   it to 25 MiB; other controllers have their own equivalent.
 - **TLS terminates at the ingress.** The app speaks plain HTTP inside the
   cluster. An `https://` `PUBLIC_BASE_URL` is what marks the session cookie
-  `Secure`.
+  `Secure`. So the key exchange browsers get is the controller's, not the
+  app's: post-quantum `X25519MLKEM768` is offered only if the controller is
+  built against OpenSSL 3.5 or later and its `ssl-ecdh-curve` setting is left
+  at the default. To check, run this from a machine with OpenSSL 3.5 or later:
+
+  ```bash
+  openssl s_client -connect mailer.example.com:443 </dev/null 2>&1 | grep -E 'group|Temp Key|^Protocol|error'
+  ```
+
+  `Negotiated TLS1.3 group: X25519MLKEM768` means it is offered. A
+  `Peer Temp Key` line such as `X25519` instead means the connection works but
+  the key exchange is classical. Any other output is an error, such as the
+  connection being refused, and says nothing about key exchange. Fix that
+  first and run the check again.
 
 ## Administration
 
