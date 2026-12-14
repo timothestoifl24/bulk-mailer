@@ -21,7 +21,7 @@ python run.py
 
 The full setup, including running the whole stack in containers and a
 throwaway SMTP sink so nothing gets sent to real addresses while you work, is
-in the [README](README.md#quick-start).
+in the [README](README.md#development).
 
 ## Running the tests
 
