@@ -92,6 +92,7 @@ python run.py --reload          # http://127.0.0.1:8000
 python -m pytest -q
 
 # Or the whole stack in containers: app, PostgreSQL and a throwaway SMTP sink.
+grep -qs '^MAILER_SECRET_KEY=' .env || echo "MAILER_SECRET_KEY=$(openssl rand -base64 36)" >> .env
 docker compose --profile dev up -d --build     # or: podman compose
 ```
 
