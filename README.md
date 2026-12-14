@@ -6,6 +6,7 @@
   <br><br>
   <a href="https://github.com/timothestoifl24/bulk-mailer/releases/latest"><img src="https://img.shields.io/github/v/release/timothestoifl24/bulk-mailer?sort=semver&display_name=tag&style=for-the-badge&label=version&color=4F46E5&logo=github&logoColor=white" alt="Latest release"></a>
   <a href="https://hub.docker.com/r/timothestoifl24/bulk-mailer"><img src="https://img.shields.io/docker/pulls/timothestoifl24/bulk-mailer?style=for-the-badge&color=4338CA&logo=docker&logoColor=white" alt="Docker pulls"></a>
+  <img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-0F172A?style=for-the-badge" alt="Architectures: amd64 | arm64">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/timothestoifl24/bulk-mailer?style=for-the-badge&color=0F172A" alt="License"></a>
 </p>
 
