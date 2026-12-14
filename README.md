@@ -44,10 +44,13 @@ on the server, and runs fully offline on an isolated network.
 
 ## <img src="assets/icons/rocket.svg" alt="" height="20" align="top"> Quick Setup
 
-1. [Install Docker](https://docs.docker.com/get-docker/)
-2. Create a `compose.yaml` file similar to this:
+1. [Install Docker](https://docs.docker.com/get-docker/) with the Compose plugin, or Podman with
+   `podman compose`. On Windows, run the commands below in [WSL](https://learn.microsoft.com/windows/wsl/install).
+2. Create a folder, get the Compose file, generate the secrets and start the stack:
 
-```yaml
+```bash
+mkdir -p bulk-mailer && cd bulk-mailer
+cat > compose.yaml <<'EOF'
 services:
   app:
     image: docker.io/timothestoifl24/bulk-mailer:latest
@@ -55,24 +58,20 @@ services:
     ports:
       - "8000:8000"
     environment:
-      # From the .env file next to this one; see the step below.
       SECRET_KEY: "${MAILER_SECRET_KEY:?set MAILER_SECRET_KEY in .env}"
     volumes:
       - mailer-data:/data
 volumes:
   mailer-data:
-```
-
-3. Generate a secret key next to it, then bring up your stack. The app refuses to start
-   without a real one: it signs the sign-in cookies.
-
-```bash
-# Adds a key to .env (creating it if needed), unless it already has one.
-grep -qs '^MAILER_SECRET_KEY=' .env || echo "MAILER_SECRET_KEY=$(openssl rand -base64 36)" >> .env
+EOF
+# Generates the secret once; running this again keeps the existing one.
+grep -qs '^MAILER_SECRET_KEY=' .env || echo "MAILER_SECRET_KEY=$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 
-4. Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and create the first administrator on the setup page
+3. Open [http://localhost:8000](http://localhost:8000) and create the first administrator.
+
+To update later, run `docker compose pull && docker compose up -d` in the same folder.
 
 This is the bare minimum, on SQLite. See the [documentation](https://bulkmailer.timothestoifl24.dev/setup/) for
 PostgreSQL, Kubernetes, HTTPS and the [configuration reference](https://bulkmailer.timothestoifl24.dev/advanced-config).
