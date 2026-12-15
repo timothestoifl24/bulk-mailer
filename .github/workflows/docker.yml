@@ -294,6 +294,10 @@ jobs:
     needs: [version, pr-comment, publish]
     if: needs.version.outputs.channel == 'pr'
     runs-on: ubuntu-24.04
+    # Records the pull request image as a deployment to "beta"; develop itself is "development".
+    environment:
+      name: beta
+      url: https://hub.docker.com/r/timothestoifl24/bulk-mailer/tags?name=develop-pr-${{ github.event.pull_request.number }}
     permissions:
       contents: read
       pull-requests: write # comment how to pull the image
@@ -318,9 +322,9 @@ jobs:
     needs: [version, publish]
     if: needs.version.outputs.publish == 'true' && needs.version.outputs.channel != 'pr'
     runs-on: ubuntu-24.04
-    # Records a GitHub deployment per release: "production" for main, "beta" for develop.
+    # Records a GitHub deployment per release: "production" for main, "development" for develop.
     environment:
-      name: ${{ needs.version.outputs.channel == 'stable' && 'production' || 'beta' }}
+      name: ${{ needs.version.outputs.channel == 'stable' && 'production' || 'development' }}
       url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.version.outputs.tag }}
     permissions:
       contents: write
