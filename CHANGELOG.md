@@ -16,6 +16,34 @@ pages no longer exist.
 
 ## [Unreleased]
 
+💥 **Before upgrading:** `compose.yaml` now publishes the app on `127.0.0.1`
+only. If you reach Bulk Mailer directly from other machines (no reverse proxy
+on the same host), set `MAILER_APP_BIND=0.0.0.0` in `.env`, and set
+`MAILER_SETUP_TOKEN` before first-run setup.
+
+### 🔒️ Security
+- LDAP: the service account's and users' passwords are no longer re-sent to a
+  host named in an LDAP referral, and the import wizard only searches inside
+  the base DN the administrator set up for the directory.
+- Request bodies are capped at 25 MB and checked before they are parsed, so an
+  anonymous visitor can no longer exhaust memory or disk with a huge upload.
+- Unsubscribe links now record the opt-out for addresses that were pasted into
+  a campaign or deleted since, and sending checks those addresses too.
+- OIDC: a sign-in callback is checked against the sign-in you started before
+  anything the provider sent is used, and the provider's own wording is logged
+  instead of shown on the page.
+- An unrecognised SMTP encryption setting is refused instead of silently
+  sending in plain text.
+- Only administrators see the directory's error detail when a list sync fails.
+- A fresh Docker Compose install is reachable from the host only until you
+  choose to expose it.
+
+### ♻️ Changed
+- The Kubernetes manifests deploy 2.0.1 instead of 1.5.0, and `config.env`
+  documents `FORWARDED_ALLOW_IPS` so login throttling sees real client
+  addresses behind an ingress.
+- Dependency updates.
+
 ## [v2.0.1] - 2026-11-24
 
 💥 **Before upgrading:** the app now refuses to start with a weak `SECRET_KEY`,
