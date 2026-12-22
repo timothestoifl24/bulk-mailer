@@ -250,7 +250,7 @@ def test_userinfo_for_someone_else_is_refused(browser, idp):
     assert response.status_code == 401
 
 
-def test_the_provider_refusing_is_shown(browser, idp):
+def test_the_provider_refusing_is_shown_without_its_own_wording(browser, idp):
     _, params = _start(browser, idp)
     response = browser.get(
         f"/auth/oidc/{idp.provider_id}/callback",
@@ -258,7 +258,19 @@ def test_the_provider_refusing_is_shown(browser, idp):
         follow_redirects=False,
     )
     assert response.status_code == 401
-    assert "User cancelled" in response.text
+    assert "refused the sign-in" in response.text
+    # Provider-supplied text is logged, not rendered.
+    assert "User cancelled" not in response.text
+
+
+def test_a_refusal_without_a_matching_state_is_not_echoed(browser, idp):
+    _start(browser, idp)
+    response = browser.get(
+        f"/auth/oidc/{idp.provider_id}/callback",
+        params={"error": "x", "error_description": "Call support on 555-0100", "state": "forged"},
+        follow_redirects=False,
+    )
+    assert "555-0100" not in response.text
 
 
 def test_auto_create_off_refuses_strangers(browser, idp):

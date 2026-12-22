@@ -51,7 +51,10 @@ services:
       SMTP_FROM_EMAIL: ${MAILER_SMTP_FROM_EMAIL:-noreply@example.com}
       SMTP_FROM_NAME: ${MAILER_SMTP_FROM_NAME:-Bulk Mailer}
     ports:
-      - "${MAILER_APP_PORT:-8000}:8000"
+      # Loopback by default: until setup finishes, anyone who can reach /setup
+      # can claim the admin account. Set MAILER_APP_BIND=0.0.0.0 (and
+      # MAILER_SETUP_TOKEN) to expose it on purpose.
+      - "${MAILER_APP_BIND:-127.0.0.1}:${MAILER_APP_PORT:-8000}:8000"
     volumes:
       - mailerdata:/data
     # Declared here as well as in the Dockerfile: podman builds OCI-format

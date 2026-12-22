@@ -82,6 +82,8 @@ def connect(profile: LdapProfile) -> Connection:
             password=password or None,
             authentication=SIMPLE if profile.bind_dn else None,
             auto_bind=False,
+            # ldap3 would otherwise re-send these credentials to any referred host.
+            auto_referrals=False,
             raise_exceptions=True,
             receive_timeout=30,
         )

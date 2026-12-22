@@ -28,6 +28,7 @@ from sqlalchemy.orm import Session
 from ..db import IS_SQLITE, session_scope
 from ..models import Campaign, CampaignRecipient, Recipient
 from ..security import unsubscribe_url
+from .importer import get_recipient
 from .mailer import MailError, OutgoingAttachment, SmtpSender, build_message
 from .rendering import RenderError, html_to_text, render_html, render_subject, render_text
 from .settings_store import get_smtp_config, get_value
@@ -232,7 +233,9 @@ class SenderWorker(threading.Thread):
                         if not self._renew_lease(db, campaign_id):
                             return
                         recipient = (
-                            db.get(Recipient, entry.recipient_id) if entry.recipient_id else None
+                            db.get(Recipient, entry.recipient_id)
+                            if entry.recipient_id
+                            else get_recipient(db, entry.email)
                         )
                         if recipient is not None and recipient.is_suppressed:
                             entry.status = "skipped"

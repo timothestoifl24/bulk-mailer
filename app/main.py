@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from . import __version__
@@ -157,6 +158,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Bulk Mailer", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None)
+
+# Above the 15 MB attachment limit. Forms are parsed before authentication, so
+# without this an anonymous client can post unbounded bodies.
+MAX_REQUEST_BYTES = 25 * 1024 * 1024
+app.add_middleware(RequestBodyLimitMiddleware, max_body_size=MAX_REQUEST_BYTES)
 
 app.add_middleware(
     SessionMiddleware,

@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Form, Request
 from sqlalchemy.orm import Session
 
 from ..db import get_db
+from ..models import Recipient
 from ..security import verify_unsubscribe_token
 from ..services.importer import get_recipient, normalise_email
 from ..web import render
@@ -43,8 +44,13 @@ def unsubscribe(
     token = token or t
     valid = bool(email) and verify_unsubscribe_token(email, token)
     if valid:
-        recipient = get_recipient(db, normalise_email(email))
-        if recipient is not None and not recipient.is_suppressed:
+        address = normalise_email(email)
+        recipient = get_recipient(db, address)
+        if recipient is None:
+            # Pasted into a campaign, or deleted since: remember the opt-out anyway.
+            recipient = Recipient(email=address, source="manual")
+            db.add(recipient)
+        if not recipient.is_suppressed:
             recipient.is_suppressed = True
             recipient.suppressed_reason = "Unsubscribed via link"
             db.commit()
