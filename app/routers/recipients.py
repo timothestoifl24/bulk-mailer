@@ -520,7 +520,8 @@ def sync_list_now(request: Request, list_id: int, db: Session = Depends(get_db))
         # not always the one who later wonders why the list looks stale.
         ldap_sync.record_failure(target, str(exc))
         db.commit()
-        flash(request, f"Sync of '{target.name}' failed: {exc}", "error")
+        detail = str(exc) if request.state.user.is_admin else "Ask an administrator to check the directory."
+        flash(request, f"Sync of '{target.name}' failed: {detail}", "error")
         return redirect("/lists")
 
     db.commit()

@@ -229,6 +229,7 @@ def _bind_as(profile: LdapProfile, bind_name: str, password: str) -> bool:
             password=password,
             authentication=SIMPLE,
             auto_bind=False,
+            auto_referrals=False,
             raise_exceptions=False,
             receive_timeout=LOGIN_RECEIVE_TIMEOUT,
         )

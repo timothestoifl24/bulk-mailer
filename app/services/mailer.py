@@ -111,6 +111,8 @@ class SmtpSender:
         config = self.config
         if not config.host:
             raise MailError("No SMTP host configured. Set one on the Settings page.")
+        if config.security not in ("none", "starttls", "ssl"):
+            raise MailError(f"Unknown SMTP encryption {config.security!r}: use none, starttls or ssl.")
         try:
             if config.security == "ssl":
                 context = ssl.create_default_context()

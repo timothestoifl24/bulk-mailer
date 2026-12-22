@@ -204,11 +204,18 @@ def _validate_id_token(
 def complete_login(
     provider: OidcProvider, flow: dict[str, str] | None, params: dict[str, str]
 ) -> OidcIdentity:
-    if "error" in params:
-        detail = params.get("error_description") or params["error"]
-        raise OidcError(f"{provider.name} refused the sign-in: {detail}")
-    if not flow or not secrets.compare_digest(params.get("state", ""), flow.get("state", "")):
+    if not flow or not secrets.compare_digest(
+        params.get("state", "").encode(), flow.get("state", "").encode()
+    ):
         raise OidcError("The sign-in took too long or was started elsewhere. Please try again.")
+    if "error" in params:
+        # Provider-supplied text goes to the log only, never onto the page.
+        logger.warning(
+            "%r refused a sign-in: %r",
+            provider.name,
+            (params.get("error_description") or params["error"])[:300],
+        )
+        raise OidcError(f"{provider.name} refused the sign-in.")
     if not params.get("code"):
         raise OidcError("The identity provider sent no authorization code.")
 

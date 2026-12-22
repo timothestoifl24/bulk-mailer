@@ -770,3 +770,25 @@ def test_ldap_search_warns_about_a_bare_common_name(logged_in):
         nested=False,
     )
     assert dubious == ["cn=group1"]
+
+
+def test_oversized_anonymous_bodies_are_refused_before_parsing(client):
+    from app.main import MAX_REQUEST_BYTES
+
+    response = client.post(
+        "/login",
+        content=b"a=" + b"x" * (MAX_REQUEST_BYTES + 1),
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert response.status_code == 413
+
+
+def test_an_unsubscribe_from_an_unknown_address_is_still_recorded(client):
+    from app.services.importer import get_recipient
+
+    address = "pasted@example.com"
+    token = unsubscribe_token(address)
+    client.post("/unsubscribe", data={"email": address, "token": token})
+    with SessionLocal() as db:
+        recipient = get_recipient(db, address)
+        assert recipient is not None and recipient.is_suppressed
