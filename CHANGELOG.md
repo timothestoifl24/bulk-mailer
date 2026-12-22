@@ -16,6 +16,8 @@ pages no longer exist.
 
 ## [Unreleased]
 
+## [v2.0.2] - 2026-12-22
+
 💥 **Before upgrading:** `compose.yaml` now publishes the app on `127.0.0.1`
 only. If you reach Bulk Mailer directly from other machines (no reverse proxy
 on the same host), set `MAILER_APP_BIND=0.0.0.0` in `.env`, and set
@@ -341,7 +343,8 @@ The initial release.
 - SQLite or PostgreSQL, with multi-instance-safe sending on PostgreSQL.
 - Docker image and Compose stack; GitLab CI test/build/release pipeline.
 
-[Unreleased]: https://github.com/timothestoifl24/bulk-mailer/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/timothestoifl24/bulk-mailer/compare/v2.0.2...HEAD
+[v2.0.2]: https://github.com/timothestoifl24/bulk-mailer/releases/tag/v2.0.2
 [v2.0.1]: https://github.com/timothestoifl24/bulk-mailer/releases/tag/v2.0.1
 [v2.0.0]: https://github.com/timothestoifl24/bulk-mailer/releases/tag/v2.0.0
 [v1.5.1]: https://github.com/timothestoifl24/bulk-mailer/releases/tag/v1.5.1
