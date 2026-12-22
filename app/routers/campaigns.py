@@ -395,7 +395,7 @@ async def add_attachment(
         flash(request, "Attachments can only be changed while the campaign is a draft.", "error")
         return redirect(f"/campaigns/{campaign_id}")
 
-    data = await file.read()
+    data = await file.read(MAX_ATTACHMENT_BYTES + 1)
     if not data:
         flash(request, "The file is empty.", "error")
         return redirect(f"/campaigns/{campaign_id}")

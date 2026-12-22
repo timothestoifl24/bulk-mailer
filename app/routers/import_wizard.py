@@ -27,6 +27,7 @@ from ..db import get_db
 from ..models import ImportDraft, LdapProfile, RecipientList, User
 from ..security import require_user
 from ..services import ldap_client
+from ..services.ldap_auth import dn_is_under
 from ..services.importer import (
     CORE_FIELDS,
     DRAFT_LIFETIME,
@@ -261,6 +262,9 @@ def ldap_search(
     if dubious:
         flash(request, dubious_dn_warning(dubious), "warning")
     used_base_dn = base_dn.strip() or provider.base_dn
+    if base_dn.strip() and provider.base_dn and not dn_is_under(used_base_dn, provider.base_dn):
+        flash(request, "Search inside the area this directory is set up for.", "error")
+        return _details(request, db, "ldap", list_id, provider=provider, form=form)
 
     skipped: list[str] = []
     try:

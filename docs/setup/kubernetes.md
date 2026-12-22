@@ -210,7 +210,7 @@ The release is pinned in `base/kustomization.yaml`:
 ```yaml
 images:
   - name: docker.io/timothestoifl24/bulk-mailer
-    newTag: "1.5.0"
+    newTag: "2.0.1"
 ```
 
 Back up (below), change `newTag` to the new version — image tags carry no `v`

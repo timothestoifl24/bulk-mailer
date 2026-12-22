@@ -92,7 +92,7 @@ def unsubscribe_url(email: str) -> str:
 
 
 def verify_unsubscribe_token(email: str, token: str) -> bool:
-    return hmac.compare_digest(unsubscribe_token(email), token or "")
+    return hmac.compare_digest(unsubscribe_token(email).encode(), (token or "").encode())
 
 
 # --------------------------------------------------------------------------- #
