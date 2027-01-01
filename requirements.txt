@@ -4,13 +4,13 @@
 # fixed CVE means the declared range never actually excludes the vulnerable
 # versions below it, even though pip always resolves to the newest release
 # in practice. Bump the floor, don't just rely on what pip happens to grab.
-fastapi>=0.166.0
-starlette>=1.10.0                 # pulled in transitively by fastapi; pinned directly since it carries most of the historical CVEs
-uvicorn[standard]>=0.56.0
+fastapi>=0.170.1
+starlette>=1.11.2                 # pulled in transitively by fastapi; pinned directly since it carries most of the historical CVEs
+uvicorn[standard]>=0.58.0
 jinja2>=3.1.6                    # 3.1.6 closes a sandbox breakout (GHSA-cpwx-vrp4-4pq7) - directly relevant, we sandbox user-authored templates
-python-multipart>=0.0.34
+python-multipart>=0.0.37
 SQLAlchemy>=2.1.10
-psycopg[binary]>=3.3.10           # PostgreSQL driver; unused when DATABASE_URL is SQLite
+psycopg[binary]>=3.3.11           # PostgreSQL driver; unused when DATABASE_URL is SQLite
 pydantic>=2.14.4
 pydantic-settings>=2.16.4
 ldap3>=2.9.1
